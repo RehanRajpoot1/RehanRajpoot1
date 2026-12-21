@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Muhammad%20Rehan&fontSize=52&fontColor=ffffff&animation=fadeIn&desc=DevOps%20Engineer%20%E2%80%A2%20AWS%20%E2%80%A2%20Azure&descAlignY=68&descSize=18" width="100%" />
+  <img src="./assets/pipeline-banner.svg" width="100%" alt="Muhammad Rehan, DevOps Engineer: animated pipeline from code to Grafana" />
 </p>
 
 <p align="center">
@@ -27,6 +27,12 @@ certs:     [AWS CCP, AZ-104, Google IT Support, Microsoft 365]
 motto:     "If you do it twice, automate it."
 ```
 
+## 💻 Live Terminal
+
+<p align="center">
+  <img src="./assets/terminal.svg" width="100%" alt="Terminal running kubectl get pods -n rehan, listing skills as pods" />
+</p>
+
 ## 🛠️ Tech Stack
 
 <p align="center">
@@ -43,6 +49,19 @@ motto:     "If you do it twice, automate it."
 | **Office Monitoring Stack** | MeshCentral · Prometheus · Grafana · Helm |
 | [**dotfiles**](https://github.com/RehanRajpoot1/dotfiles): portable terminal & editor setup | PowerShell · VS Code |
 
+## 📡 Live Status
+
+<sub>Auto-updated every day by a GitHub Action in this repo.</sub>
+
+<!--STATUS:START-->
+| | |
+|---|---|
+| 🕒 **Last updated** | 22 Dec 2026, 04:50 PKT |
+| 🔨 **Latest push** | [dotfiles](https://github.com/RehanRajpoot1/dotfiles) |
+| 🔥 **Recently active** | [dotfiles](https://github.com/RehanRajpoot1/dotfiles) · [landing-page-ui](https://github.com/RehanRajpoot1/landing-page-ui) · [Insightify-App](https://github.com/RehanRajpoot1/Insightify-App) |
+| 📦 **Public repos** | 23 |
+<!--STATUS:END-->
+
 ## 📊 GitHub Stats
 
 <p align="center">
@@ -51,6 +70,12 @@ motto:     "If you do it twice, automate it."
 </p>
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=RehanRajpoot1&theme=tokyonight&hide_border=true" />
+</p>
+
+## 🧊 3D Contributions
+
+<p align="center">
+  <img src="./profile-3d-contrib/profile-night-green.svg" width="100%" alt="3D contribution graph" />
 </p>
 
 ## 🐍 Contribution Snake
