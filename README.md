@@ -53,6 +53,16 @@ motto:     "If you do it twice, automate it."
   <img src="https://streak-stats.demolab.com?user=RehanRajpoot1&theme=tokyonight&hide_border=true" />
 </p>
 
+## 🐍 Contribution Snake
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RehanRajpoot1/RehanRajpoot1/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RehanRajpoot1/RehanRajpoot1/output/github-snake.svg" />
+    <img alt="contribution snake" src="https://raw.githubusercontent.com/RehanRajpoot1/RehanRajpoot1/output/github-snake-dark.svg" />
+  </picture>
+</p>
+
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=110&section=footer" width="100%" />
 </p>
