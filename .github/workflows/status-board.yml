@@ -1,0 +1,90 @@
+name: Update status board
+
+on:
+  schedule:
+    - cron: "30 0 * * *"   # 05:30 PKT
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-readme-writes
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rewrite the status table in README.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, re, urllib.request
+
+          user = os.environ["GH_USER"]
+          token = os.environ["GH_TOKEN"]
+          profile_repo = f"{user}/{user}"
+
+          def api(path):
+              req = urllib.request.Request(
+                  f"https://api.github.com/{path}",
+                  headers={"Authorization": f"Bearer {token}",
+                           "Accept": "application/vnd.github+json"})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return json.load(r)
+
+          def md(text):
+              return text.replace("|", "\\|").replace("<", "&lt;").replace(">", "&gt;")
+
+          me = api(f"users/{user}")
+          repos = [r for r in api(f"users/{user}/repos?sort=pushed&per_page=10")
+                   if r["full_name"] != profile_repo and not r["fork"]]
+
+          latest = "n/a"
+          if repos:
+              top = repos[0]
+              commits = api(f"repos/{top['full_name']}/commits?per_page=1")
+              if commits:
+                  msg = commits[0]["commit"]["message"].splitlines()[0][:80]
+                  latest = f"[{top['name']}]({top['html_url']}): {md(msg)}"
+
+          active = " · ".join(f"[{r['name']}]({r['html_url']})" for r in repos[:3]) or "n/a"
+          pkt = datetime.timezone(datetime.timedelta(hours=5))
+          now = datetime.datetime.now(pkt).strftime("%d %b %Y, %H:%M PKT")
+
+          table = "\n".join([
+              "| | |",
+              "|---|---|",
+              f"| 🕒 **Last updated** | {now} |",
+              f"| 🔨 **Latest push** | {latest} |",
+              f"| 🔥 **Recently active** | {active} |",
+              f"| 📦 **Public repos** | {me['public_repos']} |",
+          ])
+
+          path = "README.md"
+          text = open(path, encoding="utf-8").read()
+          pattern = re.compile(r"(<!--STATUS:START-->).*?(<!--STATUS:END-->)", re.S)
+          if not pattern.search(text):
+              raise SystemExit("STATUS markers not found in README.md")
+          text = pattern.sub(lambda m: f"{m.group(1)}\n{table}\n{m.group(2)}", text)
+          open(path, "w", encoding="utf-8").write(text)
+          PY
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: update status board"
+            git pull --rebase
+            git push
+          fi
